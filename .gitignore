@@ -1,0 +1,4 @@
+# Keep Word sources and Office temp files out of the public site
+*.docx
+~$*
+~WRL*.tmp
