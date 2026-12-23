@@ -3,3 +3,5 @@ description: Andrea Zampetti is a PhD researcher at Sapienza University of Rome 
 url: https://andrewzamp.github.io
 baseurl: ""
 lang: en
+exclude:
+  - README.md
