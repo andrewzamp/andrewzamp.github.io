@@ -974,7 +974,7 @@ a, button, .card, .tag, .nav-link {
 
 /* ===== Multi-page additions ===== */
 .floating-nav { display: none !important; }
-.top-nav { position: sticky; top: 0; z-index: 1000; background: rgba(255,255,255,0.92); backdrop-filter: blur(10px); border-bottom: 1px solid #e2e8f0; }
+.top-nav { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; background: rgba(255,255,255,0.92); backdrop-filter: blur(10px); border-bottom: 1px solid #e2e8f0; }
 .top-nav-inner { max-width: 1100px; margin: 0 auto; padding: 0 40px; height: 64px; display: flex; align-items: center; justify-content: space-between; }
 .top-nav-name { font-family: 'Source Serif 4', Georgia, serif; font-size: 1.25rem; font-weight: 600; color: #1a202c; text-decoration: none; }
 .top-nav-links { display: flex; gap: 6px; }
@@ -1067,3 +1067,8 @@ body { background: #faf8f4 !important; color: #2b2f2c; }
         align-items: flex-start;
     }
 }
+
+/* Keep the menu bar visible while scrolling: it is fixed, so reserve its height */
+body { padding-top: 64px; }
+html { scroll-padding-top: 80px; }
+html, body { overflow-x: clip; }
