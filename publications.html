@@ -312,7 +312,7 @@ description: "Peer-reviewed articles by Andrea Zampetti on macroecology, animal 
                 <h2 class="section-title">Selected publications</h2>
                 <div class="section-divider"></div>
             </div>
-            <div class="publications-list">
+            <div class="publications-list" id="selected">
                 <article class="publication-card">
                     <div class="pub-badge">Journal</div>
                     <h3 class="pub-title">Introducing TropiCam-AI: A taxonomically flexible automated classifier of Neotropical arboreal mammals and birds from camera-trap data</h3>
@@ -334,7 +334,7 @@ description: "Peer-reviewed articles by Andrea Zampetti on macroecology, animal 
                     </div>
                 </article>
             </div>
-            <div class="full-pubs">
+            <div class="full-pubs" id="full-list">
                 <h3 class="full-pubs-title">Full publication list</h3>
                 <div class="pub-filter" role="group" aria-label="Filter publications by theme">
                     <button type="button" class="pub-filter-btn" data-filter="all" aria-pressed="true">All <span class="n">10</span></button>
@@ -393,7 +393,9 @@ description: "Peer-reviewed articles by Andrea Zampetti on macroecology, animal 
             const items = document.querySelectorAll('.apa[data-tags]');
             const groups = document.querySelectorAll('.pub-year-group');
             const status = document.querySelector('.pub-filter-status');
-            function apply(f, label) {
+            // Shareable addresses for each filter, e.g. /publications/#ai
+            const hashes = { macro: 'macroecology', ai: 'ai', density: 'density', human: 'human-impacts' };
+            function apply(f, updateUrl) {
                 let shown = 0;
                 items.forEach(li => {
                     const on = f === 'all' || li.dataset.tags.split(' ').includes(f);
@@ -401,9 +403,20 @@ description: "Peer-reviewed articles by Andrea Zampetti on macroecology, animal 
                     if (on) shown++;
                 });
                 groups.forEach(g => { g.hidden = !g.querySelector('.apa[data-tags]:not([hidden])'); });
-                buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.filter === f)));
+                let label = '';
+                buttons.forEach(b => {
+                    const on = b.dataset.filter === f;
+                    b.setAttribute('aria-pressed', String(on));
+                    if (on) label = b.firstChild.textContent.trim();
+                });
                 status.textContent = f === 'all' ? '' : 'Showing ' + shown + ' of ' + items.length + ' publications: ' + label;
+                if (updateUrl) history.replaceState(null, '', f === 'all' ? '#full-list' : '#' + hashes[f]);
             }
-            buttons.forEach(b => b.addEventListener('click', () => apply(b.dataset.filter, b.firstChild.textContent.trim())));
+            buttons.forEach(b => b.addEventListener('click', () => apply(b.dataset.filter, true)));
+            const fromHash = Object.keys(hashes).find(k => '#' + hashes[k] === location.hash);
+            if (fromHash) {
+                apply(fromHash, false);
+                document.getElementById('full-list').scrollIntoView();
+            }
         })();
     </script>
