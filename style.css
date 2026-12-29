@@ -1086,3 +1086,15 @@ html, body { overflow-x: clip; }
 
 .lab-role a { color: #3d7d3d; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .lab-role a:hover { color: #2d5016; }
+
+/* Publication theme filter */
+.pub-filter { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; }
+.pub-filter-btn { font: inherit; font-size: 0.88rem; font-weight: 600; color: #2d5016; background: white; border: 1.5px solid rgba(61,125,61,0.25); border-radius: 30px; padding: 7px 16px; cursor: pointer; transition: all 0.2s ease; }
+.pub-filter-btn .n { font-weight: 500; color: #718096; margin-left: 2px; }
+.pub-filter-btn:hover { border-color: rgba(61,125,61,0.5); background: rgba(61,125,61,0.06); }
+.pub-filter-btn[aria-pressed="true"] { background: #2d5016; border-color: #2d5016; color: white; }
+.pub-filter-btn[aria-pressed="true"] .n { color: rgba(255,255,255,0.75); }
+.pub-filter-btn:focus-visible { outline: 2px solid #3d7d3d; outline-offset: 2px; }
+.pub-filter-status { font-size: 0.85rem; color: #718096; min-height: 1.3em; margin: 0 0 6px; }
+.apa[hidden], .pub-year-group[hidden] { display: none !important; }
+@media (max-width: 768px) { .pub-filter-btn { font-size: 0.82rem; padding: 6px 12px; } }
