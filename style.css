@@ -1072,3 +1072,17 @@ body { background: #faf8f4 !important; color: #2b2f2c; }
 body { padding-top: 64px; }
 html { scroll-padding-top: 80px; }
 html, body { overflow-x: clip; }
+
+/* Past labs */
+#lab { padding-bottom: 40px; }
+.past-labs { padding-top: 20px !important; }
+.past-labs-title { max-width: 860px; margin: 0 auto 18px; font-family: 'Source Serif 4', Georgia, serif; font-size: 1.6rem; font-weight: 600; color: #1a202c; }
+.lab-card-past { padding: 36px 44px; box-shadow: 0 4px 20px rgba(0,0,0,0.05); }
+.lab-card-past .lab-name { font-size: 1.45rem; }
+.lab-period { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #3d7d3d; margin-bottom: 6px; }
+@media (max-width: 768px) { .lab-card-past { padding: 26px 22px; } .past-labs-title { font-size: 1.4rem; } }
+
+.lab-role { color: #4a5568; font-size: 0.98rem; line-height: 1.7; max-width: 700px; margin: -14px 0 26px; padding-left: 14px; border-left: 3px solid rgba(61,125,61,0.35); }
+
+.lab-role a { color: #3d7d3d; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.lab-role a:hover { color: #2d5016; }
