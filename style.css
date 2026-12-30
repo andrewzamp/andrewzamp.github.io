@@ -1119,3 +1119,22 @@ html, body { overflow-x: clip; }
   .latest-thumb { width: 100%; height: auto; aspect-ratio: 16 / 9; }
   .publication-card.has-figure { grid-template-columns: 1fr; gap: 18px; }
 }
+
+/* Contact tiles on phones: icon on top, names wrap instead of overflowing */
+@media (max-width: 760px) {
+    .profile-chip {
+        flex-direction: column;
+        justify-content: center;
+        text-align: center;
+        gap: 8px;
+        padding: 16px 8px 14px;
+    }
+    .profile-chip .row-text {
+        align-items: center;
+    }
+    .profile-chip .row-title {
+        white-space: normal;
+        font-size: 0.88rem;
+        line-height: 1.3;
+    }
+}
