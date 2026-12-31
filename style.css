@@ -1150,6 +1150,6 @@ a.pub-card-link:hover, a.pub-card-link:focus-visible { transform: translateX(4px
 
 /* Small photo in the top bar: shown once the hero photo has scrolled away (always on pages without it) */
 .top-nav-name { display: inline-flex; align-items: center; }
-.nav-avatar { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; border: 2px solid #3d7d3d; max-width: 0; margin-right: 0; opacity: 0; transform: scale(0.6); transition: max-width 0.3s ease, margin-right 0.3s ease, opacity 0.3s ease, transform 0.3s ease; }
-.top-nav.show-avatar .nav-avatar { max-width: 34px; margin-right: 10px; opacity: 1; transform: scale(1); }
+.nav-avatar { width: 46px; height: 46px; flex-shrink: 0; border-radius: 50%; object-fit: cover; border: 0; box-shadow: 0 0 0 2px #fff, 0 0 0 4px #3d7d3d; max-width: 0; margin-right: 0; opacity: 0; transform: scale(0.6); transition: max-width 0.3s ease, margin 0.3s ease, opacity 0.3s ease, transform 0.3s ease; }
+.top-nav.show-avatar .nav-avatar { max-width: 46px; margin-right: 14px; margin-left: 4px; opacity: 1; transform: scale(1); }
 @media (prefers-reduced-motion: reduce) { .nav-avatar { transition: none; } }
