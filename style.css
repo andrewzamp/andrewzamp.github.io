@@ -1145,3 +1145,5 @@ a.pub-card-link:hover { text-decoration: none; }
 a.pub-card-link:hover .pub-title { color: #2d5016; }
 a.pub-card-link:focus-visible { outline: 3px solid #3d7d3d; outline-offset: 4px; }
 a.pub-card-link .pub-venue { margin-bottom: 0; }
+a.pub-card-link { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+a.pub-card-link:hover, a.pub-card-link:focus-visible { transform: translateX(4px) !important; box-shadow: 0 8px 28px rgba(61,125,61,0.15); }
