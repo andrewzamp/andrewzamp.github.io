@@ -138,12 +138,12 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/style.css?v=20261231b">
+    <link rel="stylesheet" href="/style.css?v=20261231c">
 </head>
 <body>
     <nav class="top-nav" aria-label="Main">
         <div class="top-nav-inner">
-            <a href="/" class="top-nav-name">Andrea Zampetti</a>
+            <a href="/" class="top-nav-name"><img src="/assets/andrea-zampetti.jpg" alt="" class="nav-avatar" width="34" height="34" aria-hidden="true"><span>Andrea Zampetti</span></a>
             <button class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false"><span></span><span></span><span></span></button>
             <div class="top-nav-links">
                 <a href="/"{% if page.nav == 'home' %} class="active" aria-current="page"{% endif %}>Home</a>
@@ -177,6 +177,16 @@
             toggle.classList.toggle('active', open);
             toggle.setAttribute('aria-expanded', String(open));
         });
+    </script>
+    <script>
+        (function () {
+            var nav = document.querySelector('.top-nav');
+            var photo = document.querySelector('.profile-photo');
+            if (!photo || !('IntersectionObserver' in window)) { nav.classList.add('show-avatar'); return; }
+            new IntersectionObserver(function (entries) {
+                nav.classList.toggle('show-avatar', !entries[0].isIntersecting);
+            }, { rootMargin: '-64px 0px 0px 0px' }).observe(photo);
+        })();
     </script>
 </body>
 </html>
