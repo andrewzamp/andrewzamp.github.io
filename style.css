@@ -1153,3 +1153,17 @@ a.pub-card-link:hover, a.pub-card-link:focus-visible { transform: translateX(4px
 .nav-avatar { width: 46px; height: 46px; flex-shrink: 0; border-radius: 50%; object-fit: cover; border: 0; box-shadow: 0 0 0 2px #fff, 0 0 0 4px #3d7d3d; max-width: 0; margin-right: 0; opacity: 0; transform: scale(0.6); transition: max-width 0.3s ease, margin 0.3s ease, opacity 0.3s ease, transform 0.3s ease; }
 .top-nav.show-avatar .nav-avatar { max-width: 46px; margin-right: 14px; margin-left: 4px; opacity: 1; transform: scale(1); }
 @media (prefers-reduced-motion: reduce) { .nav-avatar { transition: none; } }
+
+/* Lab leader portrait next to the lab name */
+.lab-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 28px; margin-bottom: 22px; }
+.lab-head .lab-affil { margin-bottom: 0; }
+.lab-pi { margin: 0; flex-shrink: 0; display: flex; flex-direction: column; align-items: center; gap: 8px; min-width: 132px; text-align: center; }
+.lab-pi img { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 3px #fff, 0 0 0 5px rgba(61,125,61,0.55); }
+.lab-pi figcaption { display: flex; flex-direction: column; line-height: 1.3; }
+.lab-pi-name { white-space: nowrap; font-size: 0.85rem; font-weight: 600; color: #2d3748; }
+.lab-pi-role { font-size: 0.75rem; color: #718096; }
+@media (max-width: 640px) {
+  .lab-head { flex-direction: column; gap: 16px; }
+  .lab-pi { flex-direction: row; width: auto; text-align: left; gap: 12px; }
+  .lab-pi img { width: 52px; height: 52px; }
+}
